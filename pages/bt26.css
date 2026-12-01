@@ -1,0 +1,136 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #eaf2f8;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #1e3a5f;
+    margin-top: 20px;
+}
+
+.mota {
+    color: #555;
+}
+
+.thongtin {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 20px;
+    font-size: 20px;
+    flex-wrap: wrap;
+}
+
+.nutbam {
+    margin: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 90px;
+    border: 1px solid #2471a3;
+    border-radius: 5px;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 5px;
+    background: #2471a3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #154360;
+}
+
+#thongbao {
+    color: #154360;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#arena {
+    width: 600px;
+    height: 400px;
+    background: #d5e8f7;
+    border: 3px solid #2471a3;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+#target {
+    width: 30px;
+    height: 30px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+    cursor: pointer;
+    display: none;
+}
+
+#ketqua {
+    color: green;
+    margin: 20px;
+}
+
+.bangxephang {
+    width: 90%;
+    max-width: 700px;
+    margin: 35px auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #aaa;
+    padding: 12px;
+}
+
+th {
+    background: #2471a3;
+    color: white;
+}
+
+a {
+    color: #2471a3;
+    font-weight: bold;
+}
+
+@media screen and (max-width: 650px) {
+    #arena {
+        width: 95%;
+        height: 350px;
+        box-sizing: border-box;
+    }
+
+    .nutbam button {
+        display: block;
+        margin: 10px auto;
+    }
+
+    .thongtin {
+        gap: 15px;
+        font-size: 16px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+}

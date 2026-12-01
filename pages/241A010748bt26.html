@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game kiểm tra tốc độ - Bài 23b</title>
+    <link rel="stylesheet" href="bt26.css">
+</head>
+<body>
+
+    <h1>GAME KIỂM TRA TỐC ĐỘ</h1>
+    <p class="mota">Bài tập 23b - Nâng cấp 2</p>
+
+    <p>Người chơi: <span id="player">Chưa hiển thị</span></p>
+
+    <div class="thongtin">
+        <span>Điểm: <b id="score">0</b></span>
+        <span>Thời gian: <b id="time">30</b> giây</span>
+        <span>Level: <b id="level">1</b></span>
+    </div>
+
+    <div class="nutbam">
+        <label for="thoigian">Thời gian chơi:</label>
+        <input type="number" id="thoigian" value="30" min="1" max="300">
+
+        <button id="btnStart" onclick="batDau()">Bắt đầu trò chơi</button>
+        <button id="btnColor" onclick="doiMau()">Đổi màu nền trò chơi</button>
+        <button id="btnPlayer" onclick="hienThiNguoiChoi()">Người chơi</button>
+    </div>
+
+    <p id="thongbao">Nhấn Bắt đầu để chơi!</p>
+
+    <div id="arena">
+        <div id="target" onclick="tinhDiem()"></div>
+    </div>
+
+    <h2 id="ketqua"></h2>
+
+    <div class="bangxephang">
+        <h2>TOP 5 NGƯỜI CHƠI TỐT NHẤT</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Hạng</th>
+                    <th>Người chơi</th>
+                    <th>Điểm</th>
+                    <th>Ngày chơi</th>
+                </tr>
+            </thead>
+            <tbody id="danhsach">
+            </tbody>
+        </table>
+    </div>
+
+    <p><a href="../trangchu27.html">Quay lại trang chủ</a></p>
+
+    <script src="bt26.js"></script>
+</body>
+</html>

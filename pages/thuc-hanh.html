@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực Hành, Kiểm Tra &amp; Thi - Lập Trình Java</title>
+    <link rel="stylesheet" href="../css/java-portal.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge">JAVA</span>
+                <div>
+                    <strong>Java Teaching Hub</strong>
+                    <small>Thực hành • Kiểm tra • Thi • Chấm điểm</small>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="../index.html">Trang chủ</a>
+                <a href="chuong-1.html">C1</a>
+                <a href="chuong-2.html">C2</a>
+                <a href="chuong-3.html">C3</a>
+                <a href="chuong-4.html">C4</a>
+                <a href="chuong-5.html">C5</a>
+                <a href="chuong-6.html">C6</a>
+                <a href="thuc-hanh.html" class="active btn-nav-highlight">Thực hành &amp; Thi</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <span class="tag tag-teal">Phân quyền Giáo viên &amp; Sinh viên</span>
+            <h1>Thực Hành, Kiểm Tra, Thi &amp; Chấm Điểm Trực Tiếp</h1>
+            <p>Mỗi bài tập có 5 bộ test, mỗi bộ test đúng tính 2 điểm. Dữ liệu bài tập và đề thi lưu trên LocalStorage.</p>
+        </div>
+    </div>
+
+    <main class="container section-block">
+        <div class="role-bar">
+            <div>
+                <b>Vai trò hiện tại:</b> Chọn <b>Giáo viên</b> để tạo bài tập/bộ test/đề thi hoặc <b>Sinh viên</b> để làm bài Kiểm tra / Thi.
+            </div>
+            <div class="btn-group">
+                <label for="role-selector" style="align-self:center;font-weight:600;">Phân quyền:</label>
+                <select id="role-selector" style="padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1;font-weight:600;">
+                    <option value="student">Sinh viên</option>
+                    <option value="teacher">Giáo viên</option>
+                </select>
+            </div>
+        </div>
+
+        <section id="teacher-section" style="display:none;">
+            <div class="panel">
+                <h2>Tạo Bài Tập Mới &amp; 5 Bộ Test (Chấm Điểm Trực Tiếp)</h2>
+                <form id="create-exercise-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ex-title">Tên bài tập</label>
+                            <input type="text" id="ex-title" placeholder="Ví dụ: Kiểm tra số đối xứng Palindrome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ex-level">Mức độ bài tập</label>
+                            <select id="ex-level">
+                                <option value="Dễ">Dễ</option>
+                                <option value="Trung bình">Trung bình</option>
+                                <option value="Khó">Khó</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-category">Phân loại áp dụng</label>
+                        <select id="ex-category">
+                            <option value="Kiểm tra">Kiểm tra</option>
+                            <option value="Thi">Thi</option>
+                            <option value="Kiểm tra / Thi">Cả Kiểm tra &amp; Thi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-desc">Nội dung đề bài</label>
+                        <textarea id="ex-desc" placeholder="Mô tả dữ liệu vào, yêu cầu xử lý và định dạng đầu ra..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="ex-sample">Lời giải mẫu tham khảo (Java)</label>
+                        <textarea id="ex-sample" placeholder="public class Main { ... }"></textarea>
+                    </div>
+
+                    <h3>Bộ 5 Test Kiểm Tra Đầu Vào - Đầu Ra (Mỗi test đúng = 2 điểm)</h3>
+                    <div id="test-inputs-container" class="test-pairs-grid"></div>
+
+                    <button type="submit" class="btn btn-primary">Lưu bài tập vào LocalStorage</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Danh Sách Bài Tập Hiện Có &amp; Chọn Đề Thi (2 - 3 Bài)</h2>
+                <p>Tick chọn từ <b>2 đến 3 bài tập</b> để giao làm Đề thi cho Sinh viên:</p>
+                <div id="exam-selection-checkboxes" class="form-grid" style="margin-bottom:14px;"></div>
+                <button type="button" id="save-exam-btn" class="btn btn-secondary">Lưu Đề Thi (2 - 3 bài)</button>
+
+                <table class="data-table" style="margin-top:22px;">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Tên bài tập</th>
+                            <th>Mức độ</th>
+                            <th>Phần</th>
+                            <th>Bộ test</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-bank-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="student-section">
+            <div class="panel">
+                <h2>Thông Tin Sinh Viên &amp; Chọn Phần Làm Bài</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="student-name">Họ và tên Sinh viên</label>
+                        <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn Lực">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-id">Mã số Sinh viên (Mã SV)</label>
+                        <input type="text" id="student-id" placeholder="Ví dụ: 241A010748">
+                    </div>
+                </div>
+                <div class="form-group" style="max-width:360px;margin-bottom:0;">
+                    <label for="session-type-select">Chọn Phần:</label>
+                    <select id="session-type-select">
+                        <option value="check">Phần Kiểm tra (Chọn 1 bài tập)</option>
+                        <option value="exam">Phần Thi (Làm 2 - 3 bài trong Đề thi)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="check-window-panel" class="panel">
+                <h2>Cửa Sổ Phần Kiểm Tra (1 Bài Tập)</h2>
+                <form id="check-submit-form">
+                    <div class="form-group">
+                        <label for="check-exercise-select">Chọn 1 bài tập từ danh sách của Giáo viên:</label>
+                        <select id="check-exercise-select"></select>
+                    </div>
+
+                    <div id="check-exercise-detail" class="exercise-item"></div>
+
+                    <div class="form-group">
+                        <label for="check-code-input">Nhập lời giải Java của bạn:</label>
+                        <textarea id="check-code-input" placeholder="Nhập code Java lời giải..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Nộp bài &amp; Chấm điểm trực tiếp</button>
+                </form>
+
+                <div id="check-result-box" class="result-box" style="display:none;"></div>
+            </div>
+
+            <div id="exam-window-panel" class="panel" style="display:none;">
+                <h2>Cửa Sổ Phần Thi (2 - 3 Bài Tập Trong Đề Thi)</h2>
+                <p>Hoàn thành lời giải Java cho các câu hỏi bên dưới và bấm <b>Nộp bài thi</b> để hệ thống chấm điểm.</p>
+                <form id="exam-submit-form">
+                    <div id="exam-questions-container"></div>
+                    <button type="submit" class="btn btn-secondary">Nộp bài thi &amp; Tính tổng điểm</button>
+                </form>
+
+                <div id="exam-result-box" class="result-box" style="display:none;"></div>
+            </div>
+        </section>
+
+        <div class="panel">
+            <h2>Lịch Sử Nộp Bài &amp; Chấm Điểm</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Họ tên</th>
+                        <th>Mã SV</th>
+                        <th>Phần</th>
+                        <th>Điểm</th>
+                        <th>Thời gian</th>
+                    </tr>
+                </thead>
+                <tbody id="submissions-tbody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Java Teaching Hub — Thực hành &amp; Thi</p>
+            <p><a href="../index.html">← Về Trang chủ</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/data-java.js"></script>
+    <script src="../js/practice-grader.js"></script>
+    <script src="../js/exams-runner.js"></script>
+</body>
+</html>

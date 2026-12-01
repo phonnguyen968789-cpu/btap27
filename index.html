@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lập Trình Java - Website Hỗ Trợ Dạy Học</title>
+    <link rel="stylesheet" href="css/java-portal.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-badge">JAVA</span>
+                <div>
+                    <strong>Java Teaching Hub</strong>
+                    <small>Lập trình Java • 6 Chương Lý thuyết &amp; Thực hành</small>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Trang chủ</a>
+                <a href="pages/chuong-1.html">C1</a>
+                <a href="pages/chuong-2.html">C2</a>
+                <a href="pages/chuong-3.html">C3</a>
+                <a href="pages/chuong-4.html">C4</a>
+                <a href="pages/chuong-5.html">C5</a>
+                <a href="pages/chuong-6.html">C6</a>
+                <a href="pages/thuc-hanh.html" class="btn-nav-highlight">Thực hành &amp; Thi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="pill">Học phần Lập Trình Java • 6 Chương</span>
+                <h1>Nền Tảng Lập Trình Java Từ Cơ Bản Đến Hướng Đối Tượng &amp; Xử Lý Dữ Liệu</h1>
+                <p>
+                    Hệ thống hỗ trợ dạy và học tập trung vào bài giảng 6 chương, kho bài tập 4 mức độ kèm lời giải chi tiết,
+                    cùng khu vực Kiểm tra, Thi và Chấm điểm trực tiếp theo bộ test (5 test/bài, mỗi test 2 điểm).
+                </p>
+                <div class="hero-actions">
+                    <a href="pages/thuc-hanh.html" class="btn btn-primary">Vào Kiểm tra / Thi trực tiếp</a>
+                    <a href="#chuong-hoc-phan" class="btn btn-outline">Khám phá 6 Chương</a>
+                </div>
+            </div>
+            <div class="hero-card">
+                <h3>Tính năng nổi bật</h3>
+                <ul class="feature-list">
+                    <li><b>6 Chương lý thuyết &amp; 4 mức độ bài tập:</b> Dễ, Trung bình, Khá, Khó kèm lời giải mẫu.</li>
+                    <li><b>Phân quyền Giáo viên &amp; Sinh viên:</b> Tạo đề, thêm bộ test, lưu LocalStorage.</li>
+                    <li><b>Kiểm tra &amp; Thi trực tiếp:</b> Nhập Họ tên + Mã SV, Kiểm tra 1 bài, Thi 2–3 bài.</li>
+                    <li><b>Chấm điểm tự động:</b> 5 bộ test mỗi bài, mỗi test đúng tính 2 điểm (tối đa 10đ/bài).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <main id="chuong-hoc-phan" class="container section-block">
+        <div class="section-head">
+            <h2>6 Chương Học Phần</h2>
+            <p>Mỗi chương bao gồm đầy đủ nội dung Lý thuyết, bài tập 4 mức độ kèm lời giải và liên kết Thực hành.</p>
+        </div>
+        <div id="home-chapters-grid" class="cards-grid"></div>
+
+        <div class="section-head" style="margin-top: 48px;">
+            <h2>Chức Năng Thực Hành, Kiểm Tra &amp; Thi</h2>
+            <p>Phân quyền rõ ràng giữa Giáo viên (soạn đề &amp; bộ test) và Sinh viên (làm bài &amp; nhận điểm trực tiếp).</p>
+        </div>
+        <div class="cards-grid cards-grid-2">
+            <div class="card">
+                <span class="tag tag-blue">Giáo viên</span>
+                <h3>Tạo Bài Tập, Bộ Test &amp; Đề Thi</h3>
+                <p>Nhập bài tập chia mức Dễ, Trung bình, Khó; thiết lập 5 cặp Input - Expected Output và lưu vào LocalStorage.</p>
+                <div class="card-actions">
+                    <a href="pages/thuc-hanh.html?role=teacher&mode=create" class="btn btn-primary btn-sm">Mở trang Giáo viên</a>
+                </div>
+            </div>
+            <div class="card">
+                <span class="tag tag-teal">Sinh viên</span>
+                <h3>Cửa Sổ Kiểm Tra, Thi &amp; Chấm Điểm</h3>
+                <p>Nhập Họ tên và Mã SV, chọn Kiểm tra (1 bài) hoặc Thi (2–3 bài), nộp lời giải và xem điểm tức thì.</p>
+                <div class="card-actions">
+                    <a href="pages/thuc-hanh.html?role=student&mode=check" class="btn btn-primary btn-sm">Kiểm tra (1 bài)</a>
+                    <a href="pages/thuc-hanh.html?role=student&mode=exam" class="btn btn-secondary btn-sm">Thi (2–3 bài)</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Java Teaching Hub — Website Hỗ Trợ Dạy Học Môn Lập Trình Java</p>
+            <p><a href="pages/thuc-hanh.html">Thực hành &amp; Thi</a> • <a href="pages/chuong-1.html">Chương 1</a></p>
+        </div>
+    </footer>
+
+    <script src="js/data-java.js"></script>
+    <script>
+        (function () {
+            const grid = document.getElementById("home-chapters-grid");
+            if (!grid || !window.JAVA_DATA) return;
+            grid.innerHTML = window.JAVA_DATA.chapters.map((ch, idx) => `
+                <article class="card">
+                    <span class="tag tag-indigo">Chương ${idx + 1}</span>
+                    <h3>${ch.title}</h3>
+                    <p>${ch.summary}</p>
+                    <div class="meta-row">
+                        <span>${ch.topics.length} chủ đề lý thuyết</span>
+                        <span>${ch.exercises.length} bài tập (4 mức)</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="pages/${ch.file}" class="btn btn-primary btn-sm">Lý thuyết &amp; Bài tập</a>
+                        <a href="pages/thuc-hanh.html?role=student&mode=check" class="btn btn-outline btn-sm">Thực hành</a>
+                    </div>
+                </article>
+            `).join("");
+        })();
+    </script>
+</body>
+</html>

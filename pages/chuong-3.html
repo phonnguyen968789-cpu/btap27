@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 3 - Lập Trình Java</title>
+    <link rel="stylesheet" href="../css/java-portal.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="../index.html">
+                <span class="brand-badge">JAVA</span>
+                <div>
+                    <strong>Java Teaching Hub</strong>
+                    <small>Lập trình Java • Chương 3</small>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="../index.html">Trang chủ</a>
+                <a href="chuong-1.html">C1</a>
+                <a href="chuong-2.html">C2</a>
+                <a href="chuong-3.html" class="active">C3</a>
+                <a href="chuong-4.html">C4</a>
+                <a href="chuong-5.html">C5</a>
+                <a href="chuong-6.html">C6</a>
+                <a href="thuc-hanh.html" class="btn-nav-highlight">Thực hành &amp; Thi</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <span class="tag tag-indigo">Lý thuyết &amp; Bài tập 4 mức độ</span>
+            <h1 id="chapter-title">Chương 3</h1>
+            <p id="chapter-summary"></p>
+        </div>
+    </div>
+
+    <main class="container section-block">
+        <div class="section-head">
+            <h2>Phần Lý Thuyết</h2>
+        </div>
+        <div id="theory-container"></div>
+
+        <div class="section-head" style="margin-top: 36px;">
+            <h2>Danh Sách Bài Tập Theo 4 Mức Độ (Dễ → Trung bình → Khá → Khó)</h2>
+            <p>Bấm "Xem lời giải" để đối chiếu cách làm chuẩn hoặc mở trang Thực hành để kiểm tra điểm.</p>
+        </div>
+
+        <div class="filter-bar" id="level-filters">
+            <button type="button" class="filter-btn active" data-level="ALL">Tất cả (4 mức)</button>
+            <button type="button" class="filter-btn" data-level="Dễ">Mức 1: Dễ</button>
+            <button type="button" class="filter-btn" data-level="Trung bình">Mức 2: Trung bình</button>
+            <button type="button" class="filter-btn" data-level="Khá">Mức 3: Khá</button>
+            <button type="button" class="filter-btn" data-level="Khó">Mức 4: Khó</button>
+        </div>
+
+        <div id="exercises-container"></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Java Teaching Hub — Chương 3</p>
+            <p><a href="chuong-4.html">Sang Chương 4 →</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/data-java.js"></script>
+    <script>
+        (function () {
+            const chapter = window.JAVA_DATA.chapters[2];
+            document.getElementById("chapter-title").textContent = chapter.title;
+            document.getElementById("chapter-summary").textContent = chapter.summary;
+
+            document.getElementById("theory-container").innerHTML = chapter.topics.map((t) => `
+                <article class="theory-card">
+                    <h3>${t.heading}</h3>
+                    <p>${t.content}</p>
+                    <pre class="code-block"><code>${t.code}</code></pre>
+                </article>
+            `).join("");
+
+            const levelTagClass = {
+                "Dễ": "tag-easy",
+                "Trung bình": "tag-medium",
+                "Khá": "tag-fair",
+                "Khó": "tag-hard"
+            };
+
+            let currentLevel = "ALL";
+
+            function renderExercises() {
+                const list = currentLevel === "ALL"
+                    ? chapter.exercises
+                    : chapter.exercises.filter((ex) => ex.level === currentLevel);
+
+                document.getElementById("exercises-container").innerHTML = list.map((ex) => `
+                    <article class="exercise-item">
+                        <div class="exercise-top">
+                            <h3>${ex.id}: ${ex.title}</h3>
+                            <span class="tag ${levelTagClass[ex.level] || "tag-blue"}">Mức: ${ex.level}</span>
+                        </div>
+                        <p>${ex.prompt}</p>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="this.closest('.exercise-item').querySelector('.solution-box').classList.toggle('open')">
+                                Xem lời giải
+                            </button>
+                            <a href="thuc-hanh.html?role=student&mode=check" class="btn btn-primary btn-sm">Làm bài thực hành</a>
+                        </div>
+                        <div class="solution-box">
+                            <b>Lời giải tham khảo:</b>
+                            <pre class="code-block"><code>${ex.solution}</code></pre>
+                        </div>
+                    </article>
+                `).join("");
+            }
+
+            document.querySelectorAll("#level-filters .filter-btn").forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll("#level-filters .filter-btn").forEach((b) => b.classList.remove("active"));
+                    this.classList.add("active");
+                    currentLevel = this.getAttribute("data-level");
+                    renderExercises();
+                });
+            });
+
+            renderExercises();
+        })();
+    </script>
+</body>
+</html>
